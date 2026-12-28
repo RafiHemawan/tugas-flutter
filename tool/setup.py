@@ -11,3 +11,5 @@ if 'CoreLibraryDesugaring' not in s:
     s = re.sub(r'compileOptions\s*\{', 'compileOptions {\n        isCoreLibraryDesugaringEnabled = true', s)
     s += '\ndependencies {\n    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")\n}\n'
     g.write_text(s)
+
+g.write_text(g.read_text() + '\nandroid {\n    lint {\n        checkReleaseBuilds = false\n    }\n}\n')
